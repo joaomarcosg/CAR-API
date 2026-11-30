@@ -36,4 +36,12 @@ public class DriverAPI {
     public Driver createDriver(@RequestBody Driver driver) {
         return driverRepository.save(driver);
     }
+
+    @PutMapping("/drivers/{id}")
+    public Driver fullUpdateDriver(@PathVariable("id") Long id, @RequestBody Driver driver) {
+        Driver foundDriver = findDriver(id);
+        foundDriver.setBirthDate(driver.getBirthDate());
+        foundDriver.setName(driver.getName());
+        return driverRepository.save(foundDriver);
+    }
 }

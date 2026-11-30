@@ -16,5 +16,5 @@ public class Driver {
     Long id;
     String name;
     LocalDate birthDate;
-    
+
 }
