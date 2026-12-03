@@ -11,6 +11,7 @@ import org.springframework.web.server.ResponseStatusException;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 @Service
 @RestController
@@ -43,5 +44,18 @@ public class DriverAPI {
         foundDriver.setBirthDate(driver.getBirthDate());
         foundDriver.setName(driver.getName());
         return driverRepository.save(foundDriver);
+    }
+
+    @PatchMapping("/drivers/{id}")
+    public Driver incrementalUpdateDriver(@PathVariable("id") Long id, @RequestBody Driver driver) {
+        Driver foundDriver = findDriver(id);
+        foundDriver.setBirthDate(Optional.ofNullable(driver.getBirthDate()).orElse(foundDriver.getBirthDate()));
+        foundDriver.setName(Optional.ofNullable(driver.getName()).orElse(foundDriver.getName()));
+        return driverRepository.save(foundDriver);
+    }
+
+    @DeleteMapping("/drivers/{id}")
+    public void deleteDriver(@PathVariable("id") Long id) {
+        driverRepository.delete(findDriver(id));
     }
 }
