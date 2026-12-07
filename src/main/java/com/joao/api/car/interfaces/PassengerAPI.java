@@ -46,7 +46,7 @@ public class PassengerAPI {
     @PatchMapping("/{id}")
     public Passenger incrementalUpdatePassenger(@PathVariable("id") Long id, @RequestBody Passenger passenger) {
         Passenger foundPassenger =  findPassenger(id);
-        foundPassenger.setName(Optional.ofNullable(passenger.getName()).orElse(passenger.getName()));
+        foundPassenger.setName(Optional.ofNullable(passenger.getName()).orElse(foundPassenger.getName()));
         return passengerRepository.save(foundPassenger);
     }
 
