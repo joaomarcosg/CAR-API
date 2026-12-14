@@ -1,10 +1,9 @@
 package com.joao.api.car.domain;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.Id;
-import jakarta.persistence.ManyToOne;
+import jakarta.persistence.*;
 import lombok.Data;
+
+import java.time.LocalDateTime;
 
 @Data
 @Entity
@@ -19,4 +18,7 @@ public class TravelRequest {
     String origin;
     String destination;
 
+    @Enumerated(EnumType.STRING)
+    TravelRequestStatus status;
+    LocalDateTime creationDate;
 }
