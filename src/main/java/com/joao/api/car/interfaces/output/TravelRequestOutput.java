@@ -9,7 +9,6 @@ import java.time.LocalDateTime;
 @Data
 public class TravelRequestOutput {
     Long id;
-    Passenger passenger;
     String origin;
     String destination;
     TravelRequestStatus status;
