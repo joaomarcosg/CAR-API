@@ -4,6 +4,7 @@ import com.joao.api.car.domain.Passenger;
 import com.joao.api.car.domain.PassengerRepository;
 import com.joao.api.car.domain.TravelRequest;
 import com.joao.api.car.interfaces.input.TravelRequestInput;
+import com.joao.api.car.interfaces.output.TravelRequestOutput;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Component;
@@ -24,5 +25,16 @@ public class TravelRequestMapper {
         travelRequest.setPassenger(passenger);
 
         return travelRequest;
+    }
+
+    public TravelRequestOutput map(TravelRequest travelRequest) {
+        TravelRequestOutput travelRequestOutput = new TravelRequestOutput();
+        travelRequestOutput.setCreationDate(travelRequest.getCreationDate());
+        travelRequestOutput.setDestination(travelRequest.getDestination());
+        travelRequestOutput.setId(travelRequest.getId());
+        travelRequestOutput.setOrigin(travelRequest.getOrigin());
+        travelRequestOutput.setStatus(travelRequest.getStatus());
+
+        return travelRequestOutput;
     }
 }
