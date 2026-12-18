@@ -3,10 +3,13 @@ package com.joao.api.car.interfaces.mapping;
 import com.joao.api.car.domain.Passenger;
 import com.joao.api.car.domain.PassengerRepository;
 import com.joao.api.car.domain.TravelRequest;
+import com.joao.api.car.interfaces.PassengerAPI;
 import com.joao.api.car.interfaces.input.TravelRequestInput;
 import com.joao.api.car.interfaces.output.TravelRequestOutput;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.hateoas.EntityModel;
+import org.springframework.hateoas.Link;
+import org.springframework.hateoas.server.mvc.WebMvcLinkBuilder;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Component;
 import org.springframework.web.server.ResponseStatusException;
@@ -42,6 +45,16 @@ public class TravelRequestMapper {
     public EntityModel<TravelRequestOutput> buildOnOutputModel(
             TravelRequest travelRequest,
             TravelRequestOutput output) {
-        return EntityModel.of(output);
+
+        EntityModel<TravelRequestOutput> model = EntityModel.of(output);
+
+        Link passengerLink = WebMvcLinkBuilder
+                .linkTo(PassengerAPI.class)
+                .slash(travelRequest.getPassenger().getId())
+                .withRel("passenger")
+                .withTitle(travelRequest.getPassenger().getName());
+        model.add(passengerLink);
+        return model;
+
     }
 }
