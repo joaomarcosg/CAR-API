@@ -1,4 +1,4 @@
-package com.joao.api.car.interfaces.input;
+package com.joao.api.car.interfaces.incoming.input;
 
 import lombok.Data;
 

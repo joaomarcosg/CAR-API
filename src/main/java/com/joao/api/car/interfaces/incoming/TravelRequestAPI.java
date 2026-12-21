@@ -1,10 +1,10 @@
-package com.joao.api.car.interfaces;
+package com.joao.api.car.interfaces.incoming;
 
 import com.joao.api.car.domain.TravelRequest;
 import com.joao.api.car.domain.TravelService;
-import com.joao.api.car.interfaces.input.TravelRequestInput;
-import com.joao.api.car.interfaces.mapping.TravelRequestMapper;
-import com.joao.api.car.interfaces.output.TravelRequestOutput;
+import com.joao.api.car.interfaces.incoming.input.TravelRequestInput;
+import com.joao.api.car.interfaces.incoming.mapping.TravelRequestMapper;
+import com.joao.api.car.interfaces.incoming.output.TravelRequestOutput;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.hateoas.EntityModel;
 import org.springframework.http.MediaType;

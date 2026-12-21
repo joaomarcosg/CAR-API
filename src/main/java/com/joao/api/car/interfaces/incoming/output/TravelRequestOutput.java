@@ -1,4 +1,4 @@
-package com.joao.api.car.interfaces.output;
+package com.joao.api.car.interfaces.incoming.output;
 
 import com.joao.api.car.domain.Passenger;
 import com.joao.api.car.domain.TravelRequestStatus;

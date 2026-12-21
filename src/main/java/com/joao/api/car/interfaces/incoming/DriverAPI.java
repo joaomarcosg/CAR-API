@@ -1,4 +1,4 @@
-package com.joao.api.car.interfaces;
+package com.joao.api.car.interfaces.incoming;
 
 import com.joao.api.car.domain.Driver;
 import com.joao.api.car.domain.DriverRepository;
@@ -9,7 +9,6 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 

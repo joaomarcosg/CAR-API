@@ -1,4 +1,4 @@
-package com.joao.api.car.interfaces;
+package com.joao.api.car.interfaces.incoming;
 
 import com.joao.api.car.domain.Passenger;
 import com.joao.api.car.domain.PassengerRepository;
