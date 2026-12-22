@@ -70,6 +70,13 @@ curl http://localhost:8080/drivers/1
 
 ### Run the application
 
+The application needs a Google Maps API key in the `GOOGLE_MAPS_API_KEY` environment
+variable, and it does not start without it:
+
+```bash
+export GOOGLE_MAPS_API_KEY="your-key"   # Linux / macOS
+```
+
 Using the Maven wrapper:
 
 ```bash
