@@ -44,7 +44,7 @@ public class TravelRequestMapper {
         return travelRequestOutput;
     }
 
-    public EntityModel<TravelRequestOutput> buildOnOutputModel(
+    public EntityModel<TravelRequestOutput> buildOutputModel(
             TravelRequest travelRequest,
             TravelRequestOutput output) {
 
@@ -63,7 +63,7 @@ public class TravelRequestMapper {
     public List<EntityModel<TravelRequestOutput>> buildOutputModel(List<TravelRequest> requests) {
         return requests
                 .stream()
-                .map(tr -> buildOnOutputModel(tr, map(tr)))
+                .map(tr -> buildOutputModel(tr, map(tr)))
                 .toList();
     }
 }

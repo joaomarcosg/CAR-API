@@ -29,7 +29,7 @@ public class TravelRequestAPI {
 
         TravelRequest request = travelService.saveTravelRequest(mapper.map(travelRequestInput));
         TravelRequestOutput output = mapper.map(request);
-        return mapper.buildOnOutputModel(request, output);
+        return mapper.buildOutputModel(request, output);
 
     }
 
