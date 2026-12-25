@@ -14,6 +14,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Component;
 import org.springframework.web.server.ResponseStatusException;
 
+import java.util.List;
+
 @Component
 public class TravelRequestMapper {
 
@@ -56,5 +58,12 @@ public class TravelRequestMapper {
         model.add(passengerLink);
         return model;
 
+    }
+
+    public List<EntityModel<TravelRequestOutput>> buildOutputModel(List<TravelRequest> requests) {
+        return requests
+                .stream()
+                .map(tr -> buildOnOutputModel(tr, map(tr)))
+                .toList();
     }
 }
