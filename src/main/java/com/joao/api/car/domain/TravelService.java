@@ -16,7 +16,7 @@ public class TravelService {
     @Autowired
     GMapsService gMapsService;
 
-    private static final int MAX_TRAVEL_TIME = 600;
+    private static final int MAX_TRAVEL_TIME_SECONDS = 600;
 
     public TravelRequest saveTravelRequest(TravelRequest travelRequest){
         travelRequest.setStatus(TravelRequestStatus.CREATED);
@@ -28,7 +28,8 @@ public class TravelService {
         List<TravelRequest> requests = travelRequestRepository.findByStatus(TravelRequestStatus.CREATED);
         return requests
                 .stream()
-                .filter(tr -> gMapsService.getDistanceBetweenAddresses(currentAddress, tr.getOrigin()) < MAX_TRAVEL_TIME)
+                .filter(tr -> gMapsService.getTravelTimeInSeconds(currentAddress, tr.getOrigin())
+                        .orElse(Integer.MAX_VALUE) < MAX_TRAVEL_TIME_SECONDS)
                 .toList();
     }
 }

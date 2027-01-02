@@ -2,11 +2,13 @@ package com.joao.api.car.interfaces.outcoming;
 
 import com.jayway.jsonpath.DocumentContext;
 import com.jayway.jsonpath.JsonPath;
+import com.joao.api.car.domain.InvalidAddressException;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestClient;
 
 import java.util.List;
+import java.util.OptionalInt;
 
 @Service
 public class GMapsService {
@@ -22,10 +24,22 @@ public class GMapsService {
         this.restClient = builder.build();
     }
 
-    public Integer getDistanceBetweenAddresses(String addressOne, String addressTwo) {
+    /**
+     * Returns the travel time in seconds, or empty if the destination can't be found or reached.
+     *
+     * @throws InvalidAddressException if the origin can't be found
+     */
+    public OptionalInt getTravelTimeInSeconds(String origin, String destination) {
+
+        if (origin == null || origin.isBlank()) {
+            throw new InvalidAddressException(origin);
+        }
+        if (destination == null || destination.isBlank()) {
+            return OptionalInt.empty();
+        }
 
         String json = restClient.get()
-                .uri(GMAPS_TEMPLATE, addressOne, addressTwo, appKey)
+                .uri(GMAPS_TEMPLATE, origin, destination, appKey)
                 .retrieve()
                 .body(String.class);
 
@@ -36,12 +50,23 @@ public class GMapsService {
         DocumentContext document = JsonPath.parse(json);
 
         String status = document.read("$.status");
+        if ("NOT_FOUND".equals(status)) {
+            // Waypoints come in request order, so the first one is the origin
+            List<String> originStatus = document.read("$.geocoded_waypoints[:1].geocoder_status");
+            if (!originStatus.contains("OK")) {
+                throw new InvalidAddressException(origin);
+            }
+            return OptionalInt.empty();
+        }
+        if ("ZERO_RESULTS".equals(status)) {
+            return OptionalInt.empty();
+        }
         if (!"OK".equals(status)) {
             throw new IllegalStateException("Google Maps request failed: " + status);
         }
 
-        List<Integer> distances = document.read("$.routes[*].legs[*].distance.value");
-        return distances.stream().min(Integer::compareTo).orElse(Integer.MAX_VALUE);
+        List<Integer> durations = document.read("$.routes[*].legs[*].duration.value");
+        return durations.stream().mapToInt(Integer::intValue).min();
     }
 
 }
